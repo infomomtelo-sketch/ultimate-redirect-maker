@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Redirect Maker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4f46e5;
+            --secondary-color: #7c3aed;
+            --bg-color: #f3f4f6;
+            --card-bg-color: #ffffff;
+            --text-color: #374151;
+            --label-color: #6b7280;
+            --border-color: #d1d5db;
+            --success-color: #10b981;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            background: var(--card-bg-color);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+            max-width: 550px;
+            width: 100%;
+        }
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 25px;
+            color: var(--primary-color);
+        }
+        .tabs {
+            display: flex;
+            margin-bottom: 30px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            background: #f9fafb;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--label-color);
+            transition: all 0.2s;
+        }
+        .tab.active {
+            background: var(--primary-color);
+            color: white;
+            box-shadow: 0 2px 4px rgba(79, 70, 229, 0.2);
+        }
+        .form-section { display: none; }
+        .form-section.active { display: block; }
+
+        .form-group { margin-bottom: 25px; }
+        label { 
+            font-size: 0.9rem; 
+            font-weight: 600; 
+            margin-bottom: 8px; 
+            color: var(--label-color); 
+            display: block; 
+        }
+        input[type="url"], input[type="text"], textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        textarea { min-height: 80px; resize: vertical; }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+        }
+        .file-upload-wrapper {
+            position: relative;
+            border: 2px dashed var(--border-color);
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+        .file-upload-wrapper:hover { border-color: var(--primary-color); }
+        .file-upload-wrapper input[type="file"] {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0; left: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+        #upload-text { color: var(--label-color); }
+        #upload-text.file-chosen { color: var(--success-color); font-weight: 600; }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-align: center;
+            cursor: pointer;
+            border: none;
+            background-image: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            transition: opacity 0.2s;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        .btn.active { opacity: 1; pointer-events: auto; }
+        .footer { text-align: center; margin-top: 30px; font-size: 0.8rem; color: #9ca3af; }
+        .footer a { color: var(--primary-color); text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Ultimate Redirect Maker</h1>
+        
+        <div class="tabs">
+            <div class="tab active" data-tab="image">🖼️ Image Redirect</div>
+            <div class="tab" data-tab="text">📝 Text Redirect</div>
+        </div>
+
+        <!-- Image Redirect Form -->
+        <div id="image-section" class="form-section active">
+            <div class="form-group">
+                <label>1. Upload Your Image</label>
+                <div class="file-upload-wrapper">
+                    <input type="file" id="imageUploader" accept="image/*">
+                    <span id="upload-text">Click or drag file here</span>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="imageDestinationUrl">2. Destination URL</label>
+                <input type="url" id="imageDestinationUrl" placeholder="https://your-website.com">
+            </div>
+        </div>
+        
+        <!-- Text Redirect Form -->
+        <div id="text-section" class="form-section">
+            <div class="form-group">
+                <label for="headline">1. Headline / Main Text</label>
+                <input type="text" id="headline" placeholder="Click Here For My Big Announcement!">
+            </div>
+             <div class="form-group">
+                <label for="description">2. Description (Optional)</label>
+                <textarea id="description" placeholder="You won't believe what happens next..."></textarea>
+            </div>
+            <div class="form-group">
+                <label for="textDestinationUrl">3. Destination URL</label>
+                <input type="url" id="textDestinationUrl" placeholder="https://your-website.com">
+            </div>
+        </div>
+
+        <button class="btn" id="downloadBtn">Download Redirect Page</button>
+        <div class="footer">Built by <a href="https://fluentra-ai.lovable.app">Fluentra AI</a></div>
+    </div>
+
+    <script>
+        const tabs = document.querySelectorAll('.tab');
+        const formSections = document.querySelectorAll('.form-section');
+        const downloadBtn = document.getElementById('downloadBtn');
+        let currentMode = 'image';
+
+        // Image Mode Elements
+        const imageUploader = document.getElementById('imageUploader');
+        const imageDestinationUrlInput = document.getElementById('imageDestinationUrl');
+        const uploadText = document.getElementById('upload-text');
+        let imageDataUrl = null;
+
+        // Text Mode Elements
+        const headlineInput = document.getElementById('headline');
+        const descriptionInput = document.getElementById('description');
+        const textDestinationUrlInput = document.getElementById('textDestinationUrl');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabType = tab.getAttribute('data-tab');
+                currentMode = tabType;
+
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                formSections.forEach(s => s.classList.remove('active'));
+                document.getElementById(`${tabType}-section`).classList.add('active');
+                
+                checkFormState();
+            });
+        });
+
+        function checkFormState() {
+            let isValid = false;
+            if (currentMode === 'image') {
+                isValid = imageDataUrl && imageDestinationUrlInput.value;
+            } else if (currentMode === 'text') {
+                isValid = headlineInput.value && textDestinationUrlInput.value;
+            }
+
+            if (isValid) {
+                downloadBtn.classList.add('active');
+            } else {
+                downloadBtn.classList.remove('active');
+            }
+        }
+
+        imageUploader.addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    imageDataUrl = e.target.result;
+                    uploadText.textContent = `✅ ${file.name}`;
+                    uploadText.classList.add('file-chosen');
+                    checkFormState();
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+
+        [imageDestinationUrlInput, headlineInput, textDestinationUrlInput].forEach(el => {
+            el.addEventListener('input', checkFormState);
+        });
+
+        function generateImagePage() {
+            const destinationUrl = imageDestinationUrlInput.value;
+            return `<!DOCTYPE html><html><head><title>Loading...</title><meta property="og:image" content="${imageDataUrl}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${imageDataUrl}"><style>body,html{margin:0;padding:0;height:100%;width:100%;overflow:hidden;background-color:#000}a{display:block;height:100%;width:100%}img{width:100%;height:100%;object-fit:contain;object-position:center center}</style></head><body><a href="${destinationUrl}"><img src="${imageDataUrl}" alt="Click to continue"/></a></body></html>`;
+        }
+        
+        function generateTextPage() {
+            const destinationUrl = textDestinationUrlInput.value;
+            const headline = headlineInput.value;
+            const description = descriptionInput.value.replace(/\n/g, '<br>');
+            return `<!DOCTYPE html><html><head><title>${headline}</title><meta property="og:title" content="${headline}"><meta property="og:description" content="${description}"><style>body,html{margin:0;padding:0;height:100%;width:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}a{display:flex;height:100%;width:100%;text-decoration:none;color:#333;justify-content:center;align-items:center;text-align:center;background-color:#f4f5f7;padding:20px}.content h1{font-size:clamp(2rem, 5vw, 4rem);margin:0 0 1rem 0;}.content p{font-size:clamp(1rem, 2vw, 1.5rem);margin:0;color:#555;max-width:800px}</style></head><body><a href="${destinationUrl}"><div class="content"><h1>${headline}</h1><p>${description}</p></div></a></body></html>`;
+        }
+
+        downloadBtn.addEventListener('click', function() {
+            if (!downloadBtn.classList.contains('active')) return;
+
+            const htmlContent = (currentMode === 'image') ? generateImagePage() : generateTextPage();
+
+            const blob = new Blob([htmlContent], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+a.href = url;
+            a.download = 'index.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        });
+
+    </script>
+</body>
+</html>
